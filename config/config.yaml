@@ -1,0 +1,40 @@
+app:
+  name: Wood Floor Grading System MVP
+  window_title: 木地板心边材智能分等系统 MVP
+  organization: Codex Lab
+
+paths:
+  data_dir: data
+  demo_image_dir: data/demo_images
+  mask_dir: data/masks
+  db_path: data/app.db
+  log_dir: logs
+  model_dir: models
+
+analysis:
+  use_mock_models: true
+  auto_save: true
+
+review:
+  confidence_threshold: 0.72
+  b_grade_priority_enabled: true
+  drift_threshold: 1.8
+  boundary_delta_e_margin: 1.2
+  boundary_tc_margin: 0.8
+
+logging:
+  level: INFO
+  file: logs/app.log
+
+models:
+  segmentation_version: mock-seg-v1
+  classification_version: mock-cls-v1
+  validation_status: MOCK_READY
+
+reference_stats:
+  rh_mean: 0.48
+  delta_e_mean: 11.2
+  tc_mean: 4.8
+  rh_std: 0.12
+  delta_e_std: 2.0
+  tc_std: 1.3

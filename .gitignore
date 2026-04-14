@@ -1,0 +1,22 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# local environments
+.venv/
+venv/
+.anaconda3/
+.miniconda3/
+
+# runtime artifacts
+logs/
+data/app.db
+data/demo_images/*.png
+data/masks/*.png
+
+# editors
+.vscode/
+.idea/
