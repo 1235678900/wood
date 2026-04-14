@@ -104,3 +104,16 @@ python3 -m pytest tests -q
 - 论文驱动四层重构总纲：`docs/ARCHITECTURE_DIRECTION_FROM_PAPERS.md`
 - 最近更新：2026-04-15
 - 建议：每次完成关键实现后同步更新该文档中的“实现变更记录”。
+
+## 9. 改动存档（Git）
+
+- 初始化基线提交：`0586317`
+- 一键归档脚本：`scripts/archive_checkpoint.sh`
+- 使用方式：
+```bash
+./scripts/archive_checkpoint.sh "feat: 描述本次改动"
+```
+- 行为：
+- 自动 `git add -A`
+- 有改动则自动 `commit`
+- 如已配置 `origin`，自动 `push` 当前分支
