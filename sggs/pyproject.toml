@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sggs"
+version = "0.1.0"
+description = "Segmentation-Guided Grading System for research experiments"
+requires-python = ">=3.10"
+readme = "README.md"
+authors = [{name = "SGGS Team"}]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "opencv-python>=4.8",
+  "scikit-learn>=1.3",
+  "scipy>=1.10",
+  "scikit-image>=0.22",
+  "matplotlib>=3.7",
+  "seaborn>=0.13",
+  "pyyaml>=6.0",
+  "pydantic>=2.5",
+  "requests>=2.31",
+  "joblib>=1.3",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["sggs*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

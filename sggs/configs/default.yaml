@@ -1,0 +1,32 @@
+experiment:
+  name: sggs
+  output_root: outputs
+  seed: 42
+
+dataset:
+  # Option A: folder-based dataset root with train/val/test
+  root: data/dataset
+  # Option B: metadata csv path (leave empty to use folder mode)
+  metadata_csv: ""
+  splits: [train, val, test]
+
+features:
+  mask_threshold: 1
+  save_format: csv
+
+retrieval:
+  metric: euclidean
+  top_k: 5
+
+decision:
+  model_type: logistic_regression  # logistic_regression | random_forest | xgboost
+  hybrid_rule_confidence_threshold: 0.8
+
+reviewer:
+  enabled: false
+  mode: mock                       # mock | openai
+  max_retries: 2
+
+evaluation:
+  boundary_margin: 0.02
+  boundary_feature: area_ratio
