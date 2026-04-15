@@ -32,7 +32,7 @@ def main() -> int:
     run_dir = create_run_dir(cfg.get("experiment", {}).get("output_root", "outputs"), "run_pipeline")
     save_config_snapshot(cfg, run_dir)
 
-    pipeline = SGGSPipeline(cfg, rules_cfg=rules_cfg)
+    pipeline = SGGSPipeline(cfg, rules_config=rules_cfg)
     metadata = pipeline.load_metadata()
     artifacts = pipeline.build_features(metadata)
     pipeline.fit(artifacts.train_features, artifacts.feature_names)

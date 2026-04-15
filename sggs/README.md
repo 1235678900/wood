@@ -67,6 +67,8 @@ Optional xgboost baseline:
 pip install xgboost
 ```
 
+If you run from repository root (`wood_floor_grading_system/`), equivalent wrapper commands are available under `scripts/` with root configs under `configs/`.
+
 ## 4. Dataset Format
 
 ### Option A: folder splits

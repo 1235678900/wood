@@ -1,5 +1,25 @@
 # 木地板心边材智能分等系统 MVP
 
+## SGGS（研究原型）快速入口
+
+本仓库同时包含两套代码：
+
+- `src/` + `app.py`：桌面 MVP
+- `sggs/`：Segmentation-Guided Grading System（研究实验原型）
+
+为避免路径混乱，仓库根目录已提供 SGGS 包装脚本与配置文件。请从仓库根执行：
+
+```bash
+python -m pytest
+python scripts/prepare_labels.py --input /Users/mengyuan/Desktop/wood_floor_grading_system/labels.csv --output data/sggs_metadata.csv
+python scripts/extract_features.py --config configs/default.yaml
+python scripts/train_ml.py --config configs/default.yaml
+python scripts/eval_retrieval.py --config configs/default.yaml --split test
+python scripts/run_pipeline.py --config configs/default.yaml --split test
+```
+
+若你的 shell 中没有 `python` 命令，请先激活虚拟环境（激活后会提供 `python`）。
+
 面向工业上位机场景的 Python 桌面软件 MVP。当前版本先完成独立工程骨架、SQLite 初始化、Mock 模型接口、工业风格主界面壳、Demo 图像生成，以及后续接入真实分割/分等模型所需的分层结构。
 
 ## 1. 技术选型

@@ -1,0 +1,154 @@
+{
+  "input_csv": "/Users/mengyuan/Desktop/wood_floor_grading_system/labels.csv",
+  "output_csv": "/Users/mengyuan/Desktop/wood_floor_grading_system/data/sggs_metadata.csv",
+  "total_rows": 761,
+  "valid_rows": 261,
+  "dropped_rows": 500,
+  "missing_images": 494,
+  "missing_masks": 3,
+  "unreadable_pairs": 0,
+  "shape_mismatched_pairs": 3,
+  "label_distribution": {
+    "C": 101,
+    "A": 87,
+    "B": 73
+  },
+  "split_distribution": {
+    "train": 208,
+    "test": 27,
+    "val": 26
+  },
+  "search_roots": [
+    "/Users/mengyuan/Desktop/wood_floor_grading_system",
+    "/Users/mengyuan/Desktop",
+    "/Users/mengyuan/wood_grading_labeler/wood_floor_grading_system"
+  ],
+  "preferred_image_dirs": [
+    "/Users/mengyuan/Desktop/wood_floor_grading_system/data/demo_images",
+    "/Users/mengyuan/wood_grading_labeler/wood_floor_grading_system/data/showcase_images"
+  ],
+  "preferred_mask_dirs": [
+    "/Users/mengyuan/Desktop/wood_floor_grading_system/data/masks",
+    "/Users/mengyuan/wood_grading_labeler/wood_floor_grading_system/data/showcase_masks"
+  ],
+  "missing_image_examples": [
+    {
+      "sample_id": "rgb0_cropped",
+      "image_raw": "rgb0_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb101_cropped",
+      "image_raw": "rgb101_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb102_cropped",
+      "image_raw": "rgb102_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb103_cropped",
+      "image_raw": "rgb103_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb104_cropped",
+      "image_raw": "rgb104_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb106_cropped",
+      "image_raw": "rgb106_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb107_cropped",
+      "image_raw": "rgb107_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb108_cropped",
+      "image_raw": "rgb108_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb109_cropped",
+      "image_raw": "rgb109_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb110_cropped",
+      "image_raw": "rgb110_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb111_cropped",
+      "image_raw": "rgb111_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb112_cropped",
+      "image_raw": "rgb112_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb114_cropped",
+      "image_raw": "rgb114_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb115_cropped",
+      "image_raw": "rgb115_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb116_cropped",
+      "image_raw": "rgb116_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb117_cropped",
+      "image_raw": "rgb117_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb118_cropped",
+      "image_raw": "rgb118_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb119_cropped",
+      "image_raw": "rgb119_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb11_cropped",
+      "image_raw": "rgb11_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb120_cropped",
+      "image_raw": "rgb120_cropped.jpg"
+    }
+  ],
+  "missing_mask_examples": [
+    {
+      "sample_id": "rgb610_cropped",
+      "image_path": "/Users/mengyuan/Desktop/研究生项目/小论文/返修/数据集/rgb610_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb699_cropped",
+      "image_path": "/Users/mengyuan/Desktop/研究生项目/小论文/返修/数据集/rgb699_cropped.jpg"
+    },
+    {
+      "sample_id": "rgb898_cropped",
+      "image_path": "/Users/mengyuan/Desktop/研究生项目/小论文/返修/数据集/rgb898_cropped.jpg"
+    }
+  ],
+  "unreadable_examples": [],
+  "shape_mismatch_examples": [
+    {
+      "sample_id": "rgb1_cropped",
+      "image_shape": "450x4080",
+      "mask_shape": "604x4096",
+      "image_path": "/Users/mengyuan/Desktop/研究生项目/小论文/返修/数据集/rgb1_cropped.jpg",
+      "mask_path": "/Users/mengyuan/Desktop/研究生项目/wood/ztrain/labels/rgb1.png"
+    },
+    {
+      "sample_id": "rgb21_cropped",
+      "image_shape": "460x4080",
+      "mask_shape": "612x4096",
+      "image_path": "/Users/mengyuan/Desktop/研究生项目/小论文/返修/数据集/rgb21_cropped.jpg",
+      "mask_path": "/Users/mengyuan/Desktop/研究生项目/wood/ztrain/labels/rgb21.png"
+    },
+    {
+      "sample_id": "rgb284_cropped",
+      "image_shape": "417x4080",
+      "mask_shape": "612x4096",
+      "image_path": "/Users/mengyuan/Desktop/研究生项目/小论文/返修/数据集/rgb284_cropped.jpg",
+      "mask_path": "/Users/mengyuan/Desktop/研究生项目/wood/ztrain/labels/rgb284.png"
+    }
+  ]
+}
