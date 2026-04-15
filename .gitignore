@@ -17,6 +17,14 @@ data/app.db
 data/demo_images/*.png
 data/masks/*.png
 
+# generated synthetic data (large; reproducible via generate_synthetic_data.py)
+data/showcase_images/
+data/showcase_masks/
+
+# experiment run directories (large; re-run scripts to regenerate)
+outputs/baselines_*/
+outputs/ablation_*/
+
 # editors
 .vscode/
 .idea/
