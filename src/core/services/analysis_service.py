@@ -5,6 +5,8 @@ from pathlib import Path
 from uuid import uuid4
 
 from src.core.repositories.sample_repository import SampleRepository
+from src.core.contracts.evidence import EvidencePacket
+from src.core.services.decision_kernel import DecisionKernel
 from src.core.services.model_service import ModelService
 from src.core.services.review_service import ReviewService
 from src.core.utils.file_utils import ensure_directory
@@ -19,10 +21,12 @@ class AnalysisService:
         model_service: ModelService,
         review_service: ReviewService,
         sample_repository: SampleRepository | None = None,
+        decision_kernel: DecisionKernel | None = None,
     ):
         self.model_service = model_service
         self.review_service = review_service
         self.sample_repository = sample_repository
+        self.decision_kernel = decision_kernel or DecisionKernel(review_service=review_service)
 
     @staticmethod
     def generate_sample_id(batch_id: str, index: int | None = None) -> str:
@@ -51,34 +55,27 @@ class AnalysisService:
             image=image_path,
             mask=segmentation_result.mask,
         )
-        review_result = self.review_service.evaluate(
+        evidence = EvidencePacket(
+            sample_id=sample_id,
+            batch_id=batch_id,
+            image_path=image_path,
+            mask_path=mask_path,
             pred_grade=grading_result.pred_grade,
             pred_confidence=grading_result.pred_confidence,
+            feature_rh=grading_result.feature_rh,
             feature_delta_e=grading_result.feature_delta_e,
             feature_tc=grading_result.feature_tc,
+            model_version_seg=segmentation_result.model_version,
+            model_version_cls=grading_result.model_version,
+            segmentation_confidence=segmentation_result.confidence,
             drift_score=drift_score,
-            sample_id=sample_id,
         )
+        decision = self.decision_kernel.decide(evidence=evidence)
 
-        record = {
-            "sample_id": sample_id,
-            "batch_id": batch_id,
-            "image_path": str(image_path),
-            "mask_path": str(mask_path),
-            "created_at": datetime.now().isoformat(timespec="seconds"),
-            "pred_grade": grading_result.pred_grade,
-            "pred_confidence": grading_result.pred_confidence,
-            "feature_rh": grading_result.feature_rh,
-            "feature_delta_e": grading_result.feature_delta_e,
-            "feature_tc": grading_result.feature_tc,
-            "review_flag": review_result["review_flag"],
-            "review_priority": review_result["review_priority"],
-            "review_status": "WAITING_REVIEW" if review_result["review_flag"] else "AUTO_PASS",
-            "task_status": "WAITING_REVIEW" if review_result["review_flag"] else "COMPLETED",
-            "model_version_seg": segmentation_result.model_version,
-            "model_version_cls": grading_result.model_version,
-            "remark": review_result["review_reason"],
-        }
+        record = evidence.to_sample_record(
+            decision=decision,
+            created_at=datetime.now().isoformat(timespec="seconds"),
+        )
         if self.sample_repository is not None:
             self.sample_repository.create(record)
         return record
